@@ -1,0 +1,127 @@
+/* Vowel Vault — flat, high-contrast, readable at a glance. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #14161f;
+  color: #f2ead8;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+#app { width: 100%; max-width: 860px; padding: 18px 22px 30px; }
+.hidden { display: none !important; }
+
+header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 3px solid #c9a227; padding-bottom: 10px; margin-bottom: 0;
+}
+.brand { font-size: 30px; font-weight: 900; letter-spacing: 4px; color: #ffd94d; }
+.hud { display: flex; gap: 18px; font-size: 14px; letter-spacing: 1px; color: #b9b2a0; }
+.hud b { color: #ffd94d; font-size: 18px; margin-left: 4px; }
+
+#timer-wrap { height: 10px; background: #262a38; border-radius: 5px; overflow: hidden; margin: 12px 0 20px; }
+#timer-bar { height: 100%; width: 100%; background: #3fae6a; border-radius: 5px; transition: width 0.1s linear, background 0.2s; }
+#timer-bar.low { background: #e33f2f; }
+
+.screen { text-align: center; }
+h1 { font-size: 36px; letter-spacing: 6px; color: #ffd94d; margin: 10px 0 6px; }
+.tagline { font-size: 17px; line-height: 1.5; color: #d8d0bd; margin-bottom: 12px; }
+
+/* Vault door decoration */
+.vault-door {
+  position: relative; width: 120px; height: 120px; margin: 2px auto 0;
+  border-radius: 50%; border: 10px solid #4a4f63;
+  background: radial-gradient(circle at 35% 30%, #6b7194, #2c3040 70%);
+  box-shadow: 0 0 0 4px #c9a227, 0 8px 24px rgba(0,0,0,.5);
+}
+.vault-door.open { border-color: #3fae6a; box-shadow: 0 0 0 4px #3fae6a, 0 8px 24px rgba(0,0,0,.5); }
+.vault-door .dial {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 52px; height: 52px; border-radius: 50%; background: #c9a227; color: #14161f;
+  font-size: 28px; font-weight: 900; line-height: 52px;
+}
+.vault-door.open .dial { background: #3fae6a; color: #fff; }
+.rivet { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #8f96b0; }
+.rivet.r1 { left: 12px; top: 12px; } .rivet.r2 { right: 12px; top: 12px; }
+.rivet.r3 { left: 12px; bottom: 12px; } .rivet.r4 { right: 12px; bottom: 12px; }
+
+.rules {
+  text-align: left; background: #1e2230; border: 2px solid #3a4056; border-radius: 12px;
+  padding: 14px 20px; margin: 0 auto 14px; max-width: 640px;
+}
+.rules h2 { font-size: 15px; letter-spacing: 3px; color: #ffd94d; margin: 12px 0 8px; }
+.rules h2:first-child { margin-top: 0; }
+.rules ol { padding-left: 22px; line-height: 1.65; font-size: 15px; }
+.rules p { line-height: 1.6; font-size: 15px; }
+.good { color: #5fd68a; } .bad { color: #ff7a6b; }
+.twist { background: #2a2410; border-left: 4px solid #c9a227; padding: 10px 12px; border-radius: 0 8px 8px 0; }
+.controls { color: #b9b2a0; font-size: 14px; }
+
+.big-btn {
+  font-family: inherit; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+  background: #c9a227; color: #14161f; border: none; border-radius: 12px;
+  padding: 13px 30px; cursor: pointer; box-shadow: 0 5px 0 #8a6d0d;
+}
+.big-btn:hover { background: #ffd94d; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a6d0d; }
+.foot { margin-top: 10px; font-size: 13px; color: #8d8776; }
+
+.hint-box {
+  background: #1e2230; border: 2px solid #3a4056; border-radius: 10px;
+  padding: 12px 16px; font-size: 17px; margin-bottom: 18px; text-align: left;
+}
+.hint-label { color: #ffd94d; font-weight: 900; letter-spacing: 2px; margin-right: 10px; font-size: 13px; }
+
+.vault {
+  background: linear-gradient(180deg, #232840, #191d2e);
+  border: 3px solid #4a4f63; border-radius: 16px; padding: 26px 16px 20px; margin-bottom: 16px;
+}
+.word-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.slot {
+  width: 52px; height: 66px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: 900; background: #2c3040; border: 2px solid #4a4f63; color: #f2ead8;
+}
+.slot.consonant { background: #3a3f58; }
+.slot.lock { background: #14161f; border-color: #c9a227; color: #c9a227; font-size: 26px; }
+.slot.lock.next { border-color: #ffd94d; box-shadow: 0 0 0 3px #ffd94d55, 0 0 14px #ffd94d88; animation: pulse 1s infinite; }
+.slot.open { background: #1d5c33; border-color: #3fae6a; color: #a9f0c2; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 3px #ffd94d22, 0 0 6px #ffd94d44; } }
+.slot.shake { animation: shake 0.3s; border-color: #e33f2f; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+.keys-row { display: flex; justify-content: center; gap: 10px; margin-top: 18px; min-height: 30px; }
+.key {
+  width: 74px; height: 30px; border-radius: 15px; background: #c9a227; color: #14161f;
+  font-size: 13px; font-weight: 900; letter-spacing: 1px; line-height: 30px;
+}
+.key.lost { background: #3a3f58; color: #6d7387; text-decoration: line-through; }
+
+.feedback { min-height: 30px; font-size: 18px; margin-bottom: 14px; color: #d8d0bd; }
+.feedback.good { color: #5fd68a; }
+.feedback.bad { color: #ff7a6b; }
+
+.tiles { display: flex; justify-content: center; gap: 12px; }
+.tile {
+  width: 76px; height: 76px; border-radius: 12px; border: 3px solid #c9a227;
+  background: #ffd94d; color: #14161f; font-size: 40px; font-weight: 900;
+  cursor: pointer; font-family: inherit; box-shadow: 0 4px 0 #8a6d0d;
+}
+.tile:hover { background: #ffe98a; }
+.tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a6d0d; }
+.tile:disabled { background: #3a3f58; border-color: #3a3f58; color: #6d7387; box-shadow: none; cursor: default; }
+
+.round-banner {
+  margin-top: 18px; padding: 16px; border-radius: 12px; font-size: 22px; font-weight: 900;
+  background: #1d5c33; border: 2px solid #3fae6a; color: #a9f0c2;
+}
+.round-banner.fail { background: #5c1d16; border-color: #e33f2f; color: #ffb3a8; }
+
+.score-card {
+  background: #1e2230; border: 2px solid #3a4056; border-radius: 12px;
+  max-width: 420px; margin: 0 auto 12px; padding: 6px 22px; text-align: left;
+}
+.score-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 17px; border-bottom: 1px solid #2c3040; }
+.score-row:last-child { border-bottom: none; }
+.score-row b { color: #ffd94d; font-size: 20px; }
+.end-list { max-width: 520px; margin: 0 auto 12px; font-size: 15px; line-height: 1.9; color: #d8d0bd; }
+.end-list b { color: #5fd68a; } .end-list .miss { color: #ff7a6b; }

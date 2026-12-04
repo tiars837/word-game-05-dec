@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Vault — Crack the Word Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">VOWEL VAULT</div>
+    <div class="hud">
+      <span class="hud-item">SCORE <b id="hud-score">0</b></span>
+      <span class="hud-item">STREAK <b id="hud-streak">0</b></span>
+      <span class="hud-item">ROUND <b id="hud-round">1/6</b></span>
+    </div>
+  </header>
+
+  <div id="timer-wrap"><div id="timer-bar"></div></div>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-how" class="screen">
+    <div class="vault-door">
+      <div class="rivet r1"></div><div class="rivet r2"></div>
+      <div class="rivet r3"></div><div class="rivet r4"></div>
+      <div class="dial">?</div>
+    </div>
+    <h1>VOWEL VAULT</h1>
+    <p class="tagline">Someone stole every vowel from the words and locked them in a vault.<br>
+    You are the only one with the five vowel keys.</p>
+    <div class="rules">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each round a word is shown with its <b>vowels stolen</b> — every vowel is a locked slot.</li>
+        <li>Put the vowels back <b>in order, left to right</b>, by clicking a vowel tile or pressing its key.</li>
+        <li>A right vowel <b class="good">opens its lock</b>. A wrong vowel trips the <b class="bad">alarm</b>: −10 points and one key gone.</li>
+        <li>Crack the word before the <b>45-second timer</b> runs out or your <b>3 keys</b> are gone.</li>
+        <li>Score: 100 per word + time bonus + streak bonus. Crack 6 words to empty the vault.</li>
+      </ol>
+      <h2>THE TWIST</h2>
+      <p class="twist">You never type a consonant. The five vowels — <b>A E I O U</b> — are your whole toolbox.
+      The game is not about knowing the word; it is about hearing it. Read the hint, say the word in your head,
+      and the missing vowels give themselves away.</p>
+      <h2>CONTROLS</h2>
+      <p class="controls">Mouse: click a vowel tile &nbsp;·&nbsp; Keyboard: press A, E, I, O or U &nbsp;·&nbsp; Enter: start / next / play again &nbsp;·&nbsp; M: mute</p>
+    </div>
+    <button id="btn-start" class="big-btn">CRACK THE VAULT</button>
+    <p class="foot">6 rounds · 45 seconds each · 3 keys per round · no install, no network</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen hidden">
+    <div class="hint-box">
+      <span class="hint-label">HINT</span>
+      <span id="hint-text"></span>
+    </div>
+    <div class="vault">
+      <div class="word-row" id="word-row"></div>
+      <div class="keys-row" id="keys-row"></div>
+    </div>
+    <div id="feedback" class="feedback">Put the vowels back, left to right.</div>
+    <div class="tiles" id="tiles"></div>
+    <div id="round-banner" class="round-banner hidden"></div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <div class="vault-door open">
+      <div class="rivet r1"></div><div class="rivet r2"></div>
+      <div class="rivet r3"></div><div class="rivet r4"></div>
+      <div class="dial">✓</div>
+    </div>
+    <h1 id="end-title">VAULT EMPTIED!</h1>
+    <p class="tagline" id="end-sub">Every word cracked. The vowels are home.</p>
+    <div class="score-card">
+      <div class="score-row"><span>Final score</span><b id="end-score">0</b></div>
+      <div class="score-row"><span>Words cracked</span><b id="end-words">0 / 6</b></div>
+      <div class="score-row"><span>Best streak</span><b id="end-streak">0</b></div>
+      <div class="score-row"><span>Alarms tripped</span><b id="end-alarms">0</b></div>
+    </div>
+    <div id="end-list" class="end-list"></div>
+    <button id="btn-again" class="big-btn">PLAY AGAIN</button>
+  </section>
+</div>
+<script src="src/words.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
